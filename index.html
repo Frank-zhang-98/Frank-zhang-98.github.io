@@ -2176,10 +2176,11 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 860px)">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="site">
+  <div class="site home">
     <div id="top" aria-hidden="true"></div>
     <section id="demo">
       <div class="container">
@@ -2600,7 +2601,8 @@
         next();
       }
 
-      if (reducedMotion) {
+      // Reserve the complete terminal on narrow screens so wrapping never shifts the radar.
+      if (reducedMotion || window.matchMedia('(max-width: 860px)').matches) {
         shell.classList.add('is-active');
         showStatic();
         return;
