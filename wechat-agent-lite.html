@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="wechat-agent-lite 项目详情：面向微信公众号内容生产的自动化系统，支持抓取、选题、写作、发布和运维观察。">
+  <meta name="description" content="wechat-agent-lite 帮我定时收集素材、筛选选题、写稿配图，再把文章保存到微信公众号草稿箱。">
   <title>wechat-agent-lite · 项目详情</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1002,20 +1002,20 @@
       <section class="hero">
         <div class="hero-grid">
           <article class="frame detail-copy reveal">
-            <div class="eyebrow">项目详情 / 内容自动化系统</div>
+            <div class="eyebrow">项目详情 / 公众号工具</div>
             <h1>wechat-agent-lite</h1>
-            <p>这是一个面向微信公众号持续更新场景的轻量自动化系统。FastAPI 提供控制台和 API，APScheduler 定时触发 `health` / `main` 任务，在小规格服务器上完成抓取、筛选、写作、配图、草稿发布和日报回传。</p>
-            <p>主流程由 `RuntimeFacade` 驱动，运行态写入 SQLite：`runs`、`run_steps`、`llm_calls`、`source_health_states` 都能直接拿来排障、复盘和手动重跑。</p>
+            <p>我把找素材、挑选题、写初稿和配图的工作交给了 wechat-agent-lite。它会按时把文章放进公众号草稿箱，留给我检查和修改。</p>
+            <p>如果哪天草稿箱是空的，我可以打开控制台，看看是没抓到素材、模型调用失败，还是上传草稿时出了错。修好以后，从那一步接着跑就行。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://github.com/Frank-zhang-98/wechat-agent-lite-public">查看源码</a>
-              <a class="btn btn-secondary" href="index.html#projects">返回项目区</a>
+              <a class="btn btn-primary" href="https://github.com/Frank-zhang-98/wechat-agent-lite-public" target="_blank" rel="noopener noreferrer">查看源码</a>
+              <a class="btn btn-secondary" href="index.html#projects">返回项目列表</a>
             </div>
           </article>
 
-          <aside class="frame summary reveal stagger-1" aria-label="项目摘要">
+          <aside class="frame summary reveal stagger-1" aria-label="运行环境">
             <div class="card-kicker">项目摘要</div>
-            <h2>FastAPI 控制台、APScheduler 定时任务和 SQLite 运行态组成的内容后台。</h2>
-            <p>系统不只生成结果，也保留 step 级执行状态、模型调用审计和 source health，用来支持日常维护与 redo。</p>
+            <h2>一台小服务器就能跑</h2>
+            <p>我用 FastAPI 做控制台，APScheduler 安排定时任务，SQLite 保存配置和运行记录。</p>
             <div class="summary-grid">
               <div class="summary-cell">
                 <strong>最近更新</strong>
@@ -1026,19 +1026,19 @@
                 <span>小规格 Ubuntu 服务器</span>
               </div>
               <div class="summary-cell">
-                <strong>运行形态</strong>
-                <span>FastAPI + 调度任务 + Web 控制台</span>
+                <strong>启动方式</strong>
+                <span>定时执行，也可以手动启动</span>
               </div>
               <div class="summary-cell">
-                <strong>核心关注</strong>
-                <span>稳定性、可观察性、失败回退</span>
+                <strong>出错时</strong>
+                <span>查日志，从指定步骤重试</span>
               </div>
             </div>
             <div class="summary-list">
-              <div class="summary-item"><strong>健康检查</strong><span>先检查，再进入主流程</span></div>
-              <div class="summary-item"><strong>来源维护</strong><span>来源维护与回退修复</span></div>
-              <div class="summary-item"><strong>写作与渲染</strong><span>正文与可发布输出</span></div>
-              <div class="summary-item"><strong>公众号草稿</strong><span>对接公众号草稿链路</span></div>
+              <div class="summary-item"><strong>健康检查</strong><span>检查素材来源是否可用</span></div>
+              <div class="summary-item"><strong>来源维护</strong><span>降低异常来源的优先级</span></div>
+              <div class="summary-item"><strong>写稿与排版</strong><span>生成正文、配图并排版</span></div>
+              <div class="summary-item"><strong>公众号草稿</strong><span>存进微信草稿箱，等人审核</span></div>
             </div>
           </aside>
         </div>
@@ -1049,18 +1049,18 @@
           <div class="section-head reveal">
             <div>
               <div class="section-kicker">项目概览</div>
-              <h2 class="section-title">项目概览</h2>
+              <h2 class="section-title">为什么要做这个工具？</h2>
             </div>
-            <p class="section-desc">项目把任务编排、状态持久化、抓取维护和发布接口放进同一个服务里，重点是持续运行而不是单次成功。</p>
+            <p class="section-desc">从一条素材到一篇草稿，中间有好几步。最费事的是其中一步失败后，还要回头找前面那些脚本跑到了哪里。</p>
           </div>
           <div class="grid-2">
             <article class="frame surface-card section-card reveal stagger-1">
-              <h3>它解决什么问题</h3>
-              <p>当抓取、模型调用、图像处理和发布动作散落在不同脚本里时，系统既难维护，也难定位问题。这里把它们收束进同一条执行链，并把配置、步骤结果和异常信息一起持久化。</p>
+              <h3>把记录放到一起</h3>
+              <p>现在我可以顺着一次任务往下查。用了哪份配置、挑中了哪个选题、模型返回了什么，出错时都有记录可看。</p>
             </article>
             <article class="frame surface-card section-card reveal stagger-2">
-              <h3>它适合什么场景</h3>
-              <p>适合需要稳定地产出公众号内容、但基础设施和维护预算都有限的场景，尤其适合 2C2G 一类小服务器部署，以及人工审核与自动流程并存的团队。</p>
+              <h3>谁用得上？</h3>
+              <p>如果你也在维护公众号，想把重复的步骤交给程序，又想自己决定最后发什么，可以从这里开始。我按 2 核、2 GB 内存的 Ubuntu 服务器来设计这套工具。</p>
             </article>
           </div>
         </div>
@@ -1071,37 +1071,37 @@
           <div class="section-head reveal">
             <div>
               <div class="section-kicker">核心流程</div>
-              <h2 class="section-title">核心流程能力</h2>
+              <h2 class="section-title">一篇草稿是怎么来的？</h2>
             </div>
-            <p class="section-desc">调度层只区分 `health` 和 `main` 两类任务，执行层再拆成明确的 step，并为每一步保留输入、状态和回退边界。</p>
+            <p class="section-desc">定时任务分两类。health 负责检查素材来源，main 负责从抓取一直做到保存草稿。</p>
           </div>
           <div class="timeline">
             <div class="timeline-item reveal stagger-1">
               <div class="timeline-num">01</div>
               <div>
-                <strong>Health Check / Source Maintenance</strong>
-                <span>启动前做健康检查，并持续记录来源状态；必要时尝试修复、降权、切换来源或停用。</span>
+                <strong>检查素材来源</strong>
+                <span>先看哪些来源还能正常访问。遇到异常时，程序会尝试修复、降低优先级、换源，必要时停用。</span>
               </div>
             </div>
             <div class="timeline-item reveal stagger-1">
               <div class="timeline-num">02</div>
               <div>
-                <strong>Fetch / Dedup / Rank / Select</strong>
-                <span>从多个来源抓取候选内容，去重后通过规则打分与模型重排来确定最终选题。</span>
+                <strong>挑选题目</strong>
+                <span>抓回来的素材先去重，按规则打分，再交给模型重新排序，选出要写的题目。</span>
               </div>
             </div>
             <div class="timeline-item reveal stagger-2">
               <div class="timeline-num">03</div>
               <div>
-                <strong>Write / Quality Check / Render</strong>
-                <span>进入写作、事实补全、质量检查和渲染阶段，确保最终内容不只是生成出来，还能顺利进入发布链路。</span>
+                <strong>写稿、检查和排版</strong>
+                <span>根据选题写初稿，补充事实信息，检查内容，再配图、排版。</span>
               </div>
             </div>
             <div class="timeline-item reveal stagger-3">
               <div class="timeline-num">04</div>
               <div>
-                <strong>WeChat Draft / Daily Report</strong>
-                <span>将结果发布到公众号草稿，并通过日报或控制台输出运行情况，让系统具备操作和复盘价值。</span>
+                <strong>保存草稿，发送日报</strong>
+                <span>文章存入微信草稿箱后，程序会把这次任务的结果写进日报。要看细节，可以打开控制台。</span>
               </div>
             </div>
           </div>
@@ -1113,16 +1113,16 @@
           <div class="section-head reveal">
             <div>
               <div class="section-kicker">运行快照</div>
-              <h2 class="section-title">运行快照</h2>
+              <h2 class="section-title">没收到草稿，先查什么？</h2>
             </div>
-            <p class="section-desc">这里对应的是真实运行态：source health、draft queue、日报同步和人工接管点都能在数据库与控制台里对上。</p>
+            <p class="section-desc">下面用一组示例说明我平时会看的三处记录。</p>
           </div>
 
           <div class="snapshot-grid">
             <article class="frame snapshot-panel reveal stagger-1">
               <div class="snapshot-surface">
                 <div class="snapshot-head">
-                  <span>content runtime / live board</span>
+                  <span>content runtime / example</span>
                   <span>utc+8 / draft cycle</span>
                 </div>
                 <div class="snapshot-lines">
@@ -1145,8 +1145,8 @@
                 </div>
                 <div class="snapshot-meter" aria-hidden="true"><span></span></div>
                 <div class="snapshot-foot">
-                  <span>watchability first</span>
-                  <span>rollback ready</span>
+                  <span>run history</span>
+                  <span>retry available</span>
                 </div>
               </div>
             </article>
@@ -1154,18 +1154,18 @@
             <aside class="frame snapshot-panel reveal stagger-2" aria-label="运行信号">
               <div class="snapshot-side">
                 <div class="signal-card">
-                  <strong>Source Health</strong>
-                  <span>`source_health_states` 会记录每个源的状态、失败次数、最后动作和检查时间。异常时优先降权、切源或停用。</span>
+                  <strong>素材来源</strong>
+                  <span>在 source_health_states 里能查到每个来源最近一次检查的时间、失败次数，以及程序做了什么处理。</span>
                   <div class="signal-tag">signal online</div>
                 </div>
                 <div class="signal-card">
-                  <strong>Draft Queue</strong>
-                  <span>草稿进入待发布区本身就是正式状态，发布结果、draft status 和日报回传都能在同一条 run 里追踪。</span>
+                  <strong>草稿状态</strong>
+                  <span>同一次任务里，可以分别查看草稿是否上传成功、日报是否发出。文章还得在公众号后台确认发布。</span>
                   <div class="signal-tag">queue observed</div>
                 </div>
                 <div class="signal-card">
-                  <strong>Human Override</strong>
-                  <span>关键节点保留人工判断、确认和回退入口，`redo_from_step` 这类能力也围绕运行记录展开。</span>
+                  <strong>手动重试</strong>
+                  <span>确认原因并修好问题后，调用 redo_from_step，从指定步骤继续执行。</span>
                   <div class="signal-tag">manual ready</div>
                 </div>
               </div>
@@ -1179,14 +1179,14 @@
           <div class="section-head reveal">
             <div>
               <div class="section-kicker">技术栈</div>
-              <h2 class="section-title">技术栈与结构</h2>
+              <h2 class="section-title">代码怎么分工</h2>
             </div>
-            <p class="section-desc">技术选型偏稳健与直接，优先服务于可靠运行、数据库可追踪性和低资源部署，而不是追求复杂堆栈。</p>
+            <p class="section-desc">服务、数据和抓取各有一块。想改定时任务，可以先看 RuntimeFacade。</p>
           </div>
           <div class="grid-3">
             <article class="frame surface-card stack-card reveal stagger-1">
               <h3>服务与调度</h3>
-              <p>使用 Python、FastAPI 和 APScheduler 作为入口骨架，`RuntimeFacade` 负责触发主流程、health run、manual run 和 step redo。</p>
+              <p>APScheduler 负责定时触发。RuntimeFacade 负责启动主任务、健康检查、手动任务，以及从指定步骤重试。</p>
               <div class="chip-row">
                 <span class="chip">Python</span>
                 <span class="chip">FastAPI</span>
@@ -1195,7 +1195,7 @@
             </article>
             <article class="frame surface-card stack-card reveal stagger-2">
               <h3>数据与状态</h3>
-              <p>通过 SQLAlchemy 组织 `config_entries`、`runs`、`run_steps`、`llm_calls` 和 `source_health_states`，把运行态沉淀成可查询结构。</p>
+              <p>用 SQLAlchemy 读写 SQLite。config_entries 存配置，runs 和 run_steps 记录任务与步骤，llm_calls 记录模型调用，source_health_states 保存来源状态。</p>
               <div class="chip-row">
                 <span class="chip">SQLAlchemy</span>
                 <span class="chip">Config Entries</span>
@@ -1203,8 +1203,8 @@
               </div>
             </article>
             <article class="frame surface-card stack-card reveal stagger-3">
-              <h3>抓取与页面能力</h3>
-              <p>抓取侧结合 requests、feed 解析和 Playwright，并保留 Scrapling fallback 与按 host 限流策略，兼顾普通抓取、复杂页面和低资源机器约束。</p>
+              <h3>网页抓取</h3>
+              <p>普通页面用 requests 获取，也能直接读订阅源。需要浏览器渲染时用 Playwright，另外保留 Scrapling 作为备用方案。</p>
               <div class="chip-row">
                 <span class="chip">Requests</span>
                 <span class="chip">Scraping</span>
@@ -1220,22 +1220,22 @@
           <div class="section-head reveal">
             <div>
               <div class="section-kicker">设计重点</div>
-              <h2 class="section-title">设计重点</h2>
+              <h2 class="section-title">小服务器上怎么跑得稳？</h2>
             </div>
-            <p class="section-desc">这些点决定了它更像一个可长期维护的系统，而不是一次性的自动化脚本集合。</p>
+            <p class="section-desc">我在并发、审核和重试这三件事上做了取舍。</p>
           </div>
           <div class="notes">
             <div class="note reveal stagger-1">
-              <strong>先做可靠性，再谈炫技</strong>
-              <span>并发默认按 host 收到 1，Scrapling 走单独限流，优先避免打爆 2C2G 机器、反爬和 SQLite 写竞争。</span>
+              <strong>同一网站一次抓一个页面</strong>
+              <span>默认每个网站一次只抓一个页面，Scrapling 另外限速。这样能减轻服务器负担，也能减少多个任务同时写 SQLite 的冲突。</span>
             </div>
             <div class="note reveal stagger-2">
-              <strong>让人工干预成为正式能力</strong>
-              <span>关键节点保留人工判断空间，状态也更容易读懂。</span>
+              <strong>最后一步留给人</strong>
+              <span>程序只负责存草稿，是否公开发布由我决定。我可以改标题、换图，也可以决定这篇先不发。</span>
             </div>
             <div class="note reveal stagger-3">
-              <strong>把内容生产当作整条链路设计</strong>
-              <span>难点在于把来源、生成和发布连成稳定闭环。</span>
+              <strong>重试时保留前面的结果</strong>
+              <span>比如上传草稿失败了，修好接口后重试上传就行，没必要再让模型写一遍。</span>
             </div>
           </div>
         </div>
@@ -1245,8 +1245,8 @@
     <footer class="container">
       <div class="footer-grid">
         <div>© 2026 ShadowKun</div>
-        <div>wechat-agent-lite 项目详情</div>
-        <div>围绕工作流组织的内容发布系统</div>
+        <div>wechat-agent-lite</div>
+        <div>微信公众号草稿工具</div>
       </div>
     </footer>
   </div>
